@@ -1,0 +1,41 @@
+name: Nightshift quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: sudo apt-get update && sudo apt-get install -y bubblewrap
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - name: Check SonarQube settings
+        env:
+          ORG: ${{ vars.SONAR_ORGANIZATION }}
+          PROJECT: ${{ vars.SONAR_PROJECT_KEY }}
+          TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [[ -z "$ORG" || -z "$PROJECT" || -z "$TOKEN" ]]; then
+            echo "::error::Set SONAR_ORGANIZATION and SONAR_PROJECT_KEY variables and SONAR_TOKEN secret"
+            exit 1
+          fi
+      - name: Scan and wait for quality gate
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}

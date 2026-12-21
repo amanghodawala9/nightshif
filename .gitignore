@@ -1,0 +1,16 @@
+.venv/
+.env*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.nightshift/
+.coverage
+!.env.example
+node_modules/
+runs/
+coverage/
+.scannerwork/
+.omega/
+.tirion/

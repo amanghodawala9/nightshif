@@ -1,0 +1,29 @@
+{
+  "name": "nightshift-flake-hunter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app/cli.mjs",
+    "demo": "npm start -- --demo",
+    "test": "node --test test/*.test.mjs",
+    "lint": "eslint app",
+    "coverage": "mkdir -p coverage && node --experimental-test-coverage --test-coverage-include=\"app/*.mjs\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test test/*.test.mjs",
+    "check": "npm run lint && npm run coverage",
+    "overnight": "bash scripts/overnight.sh",
+    "unplug": "node scripts/unplug.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0",
+    "@future-agi/omega-memory": "1.9.0",
+    "@future-agi/omega-sdk": "1.9.0"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "prettier": "3.10.3"
+  }
+}

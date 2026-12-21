@@ -1,0 +1,22 @@
+[project]
+name = "nightshift"
+version = "0.1.0"
+description = "A resumable, local overnight agent for TokenRouter"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1,<2",
+    "langchain-openai>=1,<2",
+    "pydantic>=2.11,<3",
+    "openai>=2,<4",
+    "langsmith>=0.4,<1",
+]
+
+[project.scripts]
+nightshift = "nightshift.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
