@@ -61,6 +61,18 @@ test("Sonar project snapshots fail closed", async () => {
   }
 });
 
+test("suite snapshots preserve case-sensitive path order for replay", (t) => {
+  const source = temp(t);
+  for (const name of ["a.test.js", "Z.spec.mjs", "A.test.js"]) {
+    writeFileSync(join(source, name), "");
+  }
+  assert.deepEqual(snapshot(source, temp(t)), [
+    "A.test.js",
+    "Z.spec.mjs",
+    "a.test.js",
+  ]);
+});
+
 test("reject empty input and keep host secrets outside the test environment", (t) => {
   const dir = temp(t),
     source = temp(t);

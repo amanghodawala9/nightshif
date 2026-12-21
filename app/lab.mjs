@@ -38,7 +38,11 @@ export function snapshot(source, dest) {
     throw new Error(
       "Select a suite with 1–40 *.test.js or *.spec.js files (mjs/cjs supported).",
     );
-  return tests.sort();
+  // Keep replay order independent of the machine's locale.
+  return tests.sort((left, right) => {
+    if (left === right) return 0;
+    return left < right ? -1 : 1;
+  });
 }
 
 export function execute(dir, file, profile) {
