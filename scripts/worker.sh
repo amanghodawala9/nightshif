@@ -9,4 +9,4 @@ if [[ -f "$state" ]]; then
   "$node" -e 'const s=JSON.parse(require("node:fs").readFileSync(process.argv[1]));if(s.status!=="active")process.exit(1)' "$state" || exit 0
   exec "$node" --env-file-if-exists=.env app/cli.mjs --resume "$id"
 fi
-exec "$node" --env-file-if-exists=.env app/cli.mjs --night --suite "$suite" --id "$id"
+exec "$node" --env-file-if-exists=.env app/cli.mjs --night --hours "${4:-8}" --suite "$suite" --id "$id"

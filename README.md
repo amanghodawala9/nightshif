@@ -21,6 +21,8 @@ The first two demos run real Node tests with scripted model replies and need no 
 
 ## Run live with TokenRouter
 
+[Run the six-hour checkout investigation and document each round](docs/six-hour.md)
+
 Copy [.env.example](.env.example) to `.env`, restrict its permissions with `chmod 600 .env`, and set `TOKENROUTER_API_KEY` and a compatible `TOKENROUTER_MODEL`. An existing owner-only `~/.config/nightshift/token` also works. No key is stored in this repository. Rotate any credential previously shared in a chat before running unattended.
 
 ```bash
