@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, writeFileSync, readFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+  readFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { classify, snapshot, execute } from "../app/lab.mjs";
@@ -63,13 +69,21 @@ test("Sonar project snapshots fail closed", async () => {
 
 test("suite snapshots preserve case-sensitive path order for replay", (t) => {
   const source = temp(t);
-  for (const name of ["a.test.js", "Z.spec.mjs", "A.test.js"]) {
+  // A depth-first walk can visit a/ before a.test.js, but "." sorts before "/".
+  mkdirSync(join(source, "a"));
+  for (const name of [
+    "a.test.js",
+    "Z.spec.mjs",
+    "A.test.js",
+    "a/nested.test.js",
+  ]) {
     writeFileSync(join(source, name), "");
   }
   assert.deepEqual(snapshot(source, temp(t)), [
     "A.test.js",
     "Z.spec.mjs",
     "a.test.js",
+    "a/nested.test.js",
   ]);
 });
 
