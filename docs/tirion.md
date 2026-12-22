@@ -25,3 +25,7 @@ Generated output may differ. The workflow event carries the checkpoint phase and
 Codex wrote the first prototype and supporting code and reviewed and integrated both generated modules. This record describes tool contributions. It cannot establish hackathon eligibility or replace a recorded demonstration.
 
 For this workspace, a verified CLI installation and its sessions live under the ignored `.tirion/home` directory. To inspect the installed version, run `HOME="$PWD/.tirion/home" .tirion/home/.local/bin/tirion --version`. It uses a custom provider profile with an environment variable reference. Avoid displaying your environment or key when recording a demo. On other machines install and configure Tirion separately.
+
+## Recorded handoff build · December 22
+
+Tirion session `sess_2158fcae0e50dc3d` generated [the handoff counters](../scripts/handoff.mjs) from [this prompt](tirion-handoff.txt). The recorded CLI output included Markdown fences. Integration removed the fences, guarded the event map with Object.hasOwn, formatted the module and tested that a throttled request cannot inflate the reply count. The logbook uses those counters for the morning handoff. The video condenses the wait and shows excerpts of this build, a separate test run and the live dashboard.

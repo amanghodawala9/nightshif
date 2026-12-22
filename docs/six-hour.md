@@ -20,10 +20,10 @@ Follow the [Node, Linux and TokenRouter setup](../README.md#run-live-with-tokenr
 
 ```bash
 id=checkout-$(date +%Y%m%d-%H%M%S)
-npm run overnight -- examples/six-hour "$id" 6
+npm run persistent -- examples/six-hour "$id" 6
 ```
 
-The third argument sets whole hours from 1 to 24. Omitting it retains the eight-hour default. The service stores the clock and configuration when it snapshots the suite. A reused ID continues that original configuration. Keep the run directory private.
+The third argument sets whole hours from 1 to 24. Omitting it uses six hours. See [persistent service setup](recovery.md) for boot and sign-in behavior. The service stores the clock and configuration when it snapshots the suite. A reused ID continues that original configuration. Keep the run directory private.
 
 ## What the agents do
 
@@ -37,7 +37,7 @@ The nominal cadence is 15 minutes. Round one starts immediately. The last round 
 
 ## Inspect and document
 
-After the first event has been written, this command updates the logbook every 15 seconds when the log or state changes. It exits on completion or a blocked run. Omitting `--follow` rebuilds a single snapshot, including after the run has ended.
+The persistent launcher starts an observer automatically. For a foreground run, after the first event has been written, this command updates the logbook every 15 seconds when the log or state changes. It exits on completion or a blocked run. Omitting `--follow` rebuilds a single snapshot, including after the run has ended.
 
 ```bash
 node scripts/logbook.mjs "$id" --follow

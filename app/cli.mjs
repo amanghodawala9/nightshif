@@ -1,7 +1,13 @@
 import { parseArgs } from "node:util";
 import { join, resolve } from "node:path";
 import { homedir } from "node:os";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  readFileSync,
+  statSync,
+  truncateSync,
+} from "node:fs";
 import { openRun } from "./files.mjs";
 import { modelFor } from "./provider.mjs";
 import { initialize, shift } from "./shift.mjs";
@@ -52,6 +58,33 @@ function options() {
   };
 }
 
+// The caller holds the run lock. A crash can leave one unterminated append.
+function lastEvent(dir) {
+  const file = join(dir, "steps.jsonl");
+  if (!existsSync(file)) return null;
+  const bytes = readFileSync(file);
+  const end = bytes.lastIndexOf(10) + 1;
+  if (end < bytes.length) {
+    appendFileSync(join(dir, "steps.partial"), bytes.subarray(end), {
+      flush: true,
+    });
+    truncateSync(file, end);
+  }
+  if (!end) return null;
+  return JSON.parse(
+    bytes.toString("utf8", 0, end).trimEnd().split("\n").at(-1),
+  );
+}
+
+// A service restart cannot count time when the machine was powered off.
+// Normal --tick polls deliberately exit between scheduled rounds.
+function offlineInterval(dir, state, tick) {
+  const last = lastEvent(dir);
+  const gap = Math.max(0, Date.now() - Date.parse(last?.at ?? state.started));
+  if (tick && gap <= state.minutes * 120000) return 0;
+  return gap;
+}
+
 async function main() {
   process.umask(0o077);
   const { id, resume, tick, config } = options();
@@ -62,11 +95,14 @@ async function main() {
   try {
     if (!resume) initialize(run, config);
     else if (run.state.status !== "done") {
+      const gapMs = offlineInterval(dir, run.state, tick);
+      run.state.offlineMs = (run.state.offlineMs ?? 0) + gapMs;
       run.state.restarts++;
       if (run.state.status === "blocked")
         Object.assign(run.state, { status: "active", attempts: 0 });
       run.commit();
       run.log("shift.resume", {
+        gapMs,
         next: run.state.checkpoint?.nextNodeIds ?? ["input"],
       });
     }

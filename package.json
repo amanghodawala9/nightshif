@@ -14,7 +14,8 @@
     "coverage": "mkdir -p coverage && node --experimental-test-coverage --test-coverage-include=\"app/*.mjs\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test test/*.test.mjs",
     "check": "npm run lint && npm run coverage",
     "overnight": "bash scripts/overnight.sh",
-    "unplug": "node scripts/unplug.mjs"
+    "unplug": "node scripts/unplug.mjs",
+    "persistent": "bash scripts/persist.sh"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",

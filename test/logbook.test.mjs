@@ -47,6 +47,7 @@ test("logbook reports partial runs and verifies final counts without modifying t
   record("shift.start", { mode: "live" });
   record("round.error", { next: ["scout"], retrySeconds: 60 });
   assert.match(render(), /No confirmed completion/);
+  assert.match(render(), /HTTP 429 responses \| 0/);
   for (round = 1; round <= 25; round++) {
     for (let i = 0; i < 10; i++)
       record("test.finish", {

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { handoff } from "./handoff.mjs";
 
 const [id, flag] = process.argv.slice(2);
 if (
@@ -49,13 +50,14 @@ function render(state, log) {
     (e) => e.round,
   );
   const trials = events.filter((e) => e.event === "test.finish");
-  const replies = events.filter((e) => e.event === "model.reply");
+  const totals = handoff(events);
   const duplicates = trials.length - new Set(trials.map((e) => e.key)).size;
   const gaps = events
     .slice(1)
     .map((e, i) => Date.parse(e.at) - Date.parse(events[i].at));
   const maxGap = gaps.reduce((a, b) => Math.max(a, b), 0);
-  const due = Date.parse(start.at) + state.hours * 3600000;
+  const offline = state.offlineMs ?? 0;
+  const due = Date.parse(start.at) + state.hours * 3600000 + offline;
   const latestWait =
     events.at(-1).event === "schedule.wait" ? events.at(-1).until : null;
   const expected = state.tests.length * 6 + 4;
@@ -82,22 +84,24 @@ function render(state, log) {
     "| Last recorded event | " + ist(events.at(-1).at) + " |",
     "| Finish | " + ist(done?.at) + " |",
     "| Recorded span (h:mm:ss) | " + span(elapsed) + " |",
+    "| Excluded restart gaps | " + span(offline) + " |",
     "| Largest gap between events | " + span(maxGap) + " |",
-    "| Completed rounds | " + count(events, "round.done") + " |",
-    "| File executions | " + trials.length + " |",
+    "| Completed rounds | " + totals.rounds + " |",
+    "| File executions | " + totals.trials + " |",
     "| Repeated trial IDs | " + duplicates + " |",
     "| Model requests / replies | " +
       count(events, "model.request") +
       " / " +
-      replies.length +
+      totals.replies +
       " |",
+    "| HTTP 429 responses | " + totals.throttles + " |",
     "| Persisted checkpoints | " +
       events.filter((e) => e.event === "checkpoint" && e.persisted).length +
       " |",
     "| Round errors / process resumes | " +
-      count(events, "round.error") +
+      totals.retries +
       " / " +
-      count(events, "shift.resume") +
+      totals.resumes +
       " |",
     "| Latest main branch quality gate | " + state.gate + " |",
     "",
@@ -222,7 +226,8 @@ function render(state, log) {
   const issues = [];
   if (start.mode !== "live") issues.push("Scripted provider");
   if (!done || state.status !== "done") issues.push("No confirmed completion");
-  if (elapsed < 21600000) issues.push("Recorded span under six hours");
+  if (elapsed - offline < 21600000)
+    issues.push("Recorded span under six hours after restart gaps");
   if (incomplete.length)
     issues.push(
       "Incomplete trial or reply counts in rounds " + incomplete.join(", "),

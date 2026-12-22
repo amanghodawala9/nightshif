@@ -1,0 +1,10 @@
+Write a small Node.js ES module for Nightshift's morning report.
+Export function handoff(events) to count real Omega event records.
+Each record has an event string, sometimes a numeric HTTP status.
+Return only these properties with zero defaults for counts:
+rounds counts round.done, trials counts test.finish,
+replies counts model.reply, throttles counts model.http with status 429,
+retries counts round.error, resumes counts shift.resume,
+finished is true only if shift.done was recorded.
+Keep the code readable and under 22 lines. Output only JavaScript.
+No tools, no file access, no markdown.

@@ -88,8 +88,12 @@ async function finish(run, result) {
   save(join(run.dir, "round-" + state.round + ".json"), summary);
   state.results.push(summary);
   state.lastRunAt = state.roundStart;
-  const elapsed = Date.parse(state.roundStart) - Date.parse(state.started);
-  if (elapsed >= state.hours * 3600000) state.status = "done";
+  const elapsed =
+    Date.parse(state.roundStart) -
+    Date.parse(state.started) -
+    (state.offlineMs ?? 0);
+  if (state.hours === 0 || elapsed >= state.hours * 3600000)
+    state.status = "done";
   delete state.roundStart;
   delete state.checkpoint;
   state.attempts = 0;
@@ -110,7 +114,8 @@ export function defer(run) {
   const transient = status === 429 || status === 408 || status >= 500;
   const permanent = status >= 400 && !transient;
   const withinShift =
-    Date.now() < Date.parse(state.started) + state.hours * 3600000;
+    Date.now() <
+    Date.parse(state.started) + state.hours * 3600000 + (state.offlineMs ?? 0);
   const exhausted = state.attempts >= 8 && !(withinShift && transient);
   const stop = permanent || exhausted || state.demo;
   const seconds = Math.max(

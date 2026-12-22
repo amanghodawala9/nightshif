@@ -1,0 +1,217 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+  <title>Nightshift · checkout-20261222-1146</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f7f6f1;
+  color: #1a2734;
+  font:
+    15px/1.56 system-ui,
+    sans-serif;
+}
+main {
+  margin: auto;
+  max-width: 1150px;
+  padding: 26px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 20px;
+}
+b {
+  letter-spacing: 2px;
+}
+small,
+time,
+h3 {
+  font:
+    600 12px/1.6 ui-monospace,
+    monospace;
+  letter-spacing: 0.8px;
+  color: #556273;
+}
+section {
+  border: 1px solid #dedfd9;
+  background: white;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hero {
+  color: #fff;
+  background:
+    radial-gradient(circle at 84% 110%, #ffd391 0 12%, transparent 12.2%),
+    radial-gradient(circle at 85% 135%, #ee896e 0, transparent 38%),
+    linear-gradient(115deg, #142538 30%, #32415c 80%);
+  padding: 30px;
+}
+.hero small,
+.hero p {
+  color: #c7d2e0;
+}
+.hero p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+h1,
+h2 {
+  margin: 5px 0 12px;
+  line-height: 1.2;
+  letter-spacing: -0.75px;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  letter-spacing: -2px;
+}
+h3 {
+  margin: 20px 0 6px;
+  text-transform: uppercase;
+}
+p {
+  white-space: pre-wrap;
+  margin: 6px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+}
+aside {
+  min-width: 0;
+}
+.wide {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  min-width: 610px;
+  text-align: left;
+  border-collapse: collapse;
+}
+th {
+  color: #6c7782;
+  font-size: 13px;
+}
+td,
+th {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid #edece7;
+}
+.bar {
+  height: 8px;
+  background: #e3edea;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bar div {
+  height: 100%;
+  background: #d66044;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+span {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #efefef;
+}
+.fail {
+  background: #fbe5de;
+  color: #943526;
+}
+.pass {
+  background: #ddf2ed;
+  color: #12685c;
+}
+pre,
+code {
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+}
+pre {
+  white-space: pre-wrap;
+  background: #f4f5f6;
+  padding: 14px;
+  border-radius: 8px;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  padding: 7px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+time {
+  margin-right: 9px;
+}
+a {
+  color: #166c63;
+}
+footer {
+  color: #67727b;
+  font-size: 13px;
+}
+@media (max-width: 790px) {
+  .grid {
+    display: block;
+  }
+  main {
+    padding: 12px;
+  }
+  section {
+    padding: 17px;
+  }
+  .hero {
+    background: linear-gradient(125deg, #142538, #33465f);
+  }
+}
+</style>
+  <main><header><b>NIGHTSHIFT</b><small>TOKENROUTER &nbsp; / &nbsp; ACTIVE</small></header>
+  <section class="hero"><small>MORNING REPORT &nbsp; / &nbsp; checkout-20261222-1146</small>
+  <h1>3 files to review</h1><div>34 test executions · 1 round · 0 restarts</div>
+  <p>2026-12-22T06:16:22.958Z → 2026-12-22T06:17:50.033Z</p><div></div></section>
+  <section class="wide"><h2>Results by file</h2><table><thead><tr><th>File</th><th>Observed</th><th>Pass</th><th>Fail</th><th>Skip</th><th>Failure share</th></tr></thead>
+  <tbody><tr><td><code>discount.test.mjs</code></td><td>consistent failure</td><td>0</td><td>10</td><td>0</td>
+    <td><div class="bar"><div style="width:100%"></div></div></td></tr><tr><td><code>calendar.test.mjs</code></td><td>profile-sensitive</td><td>4</td><td>2</td><td>0</td>
+    <td><div class="bar"><div style="width:33%"></div></div></td></tr><tr><td><code>receipt.test.mjs</code></td><td>profile-sensitive</td><td>4</td><td>2</td><td>0</td>
+    <td><div class="bar"><div style="width:33%"></div></div></td></tr><tr><td><code>billing.test.mjs</code></td><td>passing</td><td>6</td><td>0</td><td>0</td>
+    <td><div class="bar"><div style="width:0%"></div></div></td></tr><tr><td><code>refund.test.mjs</code></td><td>skipped</td><td>0</td><td>0</td><td>6</td>
+    <td><div class="bar"><div style="width:0%"></div></div></td></tr></tbody></table></section>
+  <div class="grid"><section><small>LATEST INVESTIGATION</small><h2>discount.test.mjs</h2><h3>Scout · hypothesis</h3><p>Consistent failure across all timezones (expected 0, actual 10) is the strongest genuine failure signal; no recent memory exists to rotate away from it.</p>
+    <h3>Fresh replays</h3><div class="chips"><span class="fail">UTC · fail</span> <span class="fail">UTC · fail</span> <span class="fail">UTC · fail</span> <span class="fail">UTC · fail</span></div><pre>not ok 1 - a new customer starts with no discount   location: '/suite/discount.test.mjs:4:1'   error: |-   expected: 0   actual: 10   operator: 'strictEqual'</pre>
+    <h3>Doctor · suggested fix</h3><p>**No code change in production is justified by this evidence — the fix belongs in the test file.**
+
+The source shows the test itself mutates `customer.discount = 10` before asserting it equals 0. With `NIGHTSHIFT_SEED % 2 === 0` (verified across UTC, LA, Kolkata) the `reverse()` puts the mutating action first, so it always fails; with an odd seed it likely passes. This is a test-authoring bug, not a timezone/profile issue and not flaky — it is deterministic given the seed.
+
+Minimal fix to `discount.test.mjs`:
+```js
+test("a new customer starts with no discount", () =&gt; {
+  const customer = { discount: 0 };
+  assert.equal(customer.discount, 0);
+});
+```
+(Remove the mutation/reverse scaffolding entirely.)
+
+Regression checks:
+- Run with `NIGHTSHIFT_SEED=1` and `=2` — both must pass.
+- Run under UTC, America/Los_Angeles, Asia/Kolkata — all pass.
+- Add a separate test asserting the discount-setting action yields 10, so the mutation intent is still covered.</p>
+    <h3>Reproduce in a trusted suite</h3><pre>TZ=UTC NIGHTSHIFT_SEED=1 node --test -- "./discount.test.mjs"</pre></section>
+  <aside><section><small>SONARQUBE · PROJECT</small><h2>OK</h2><p>Latest default branch status. Proposed fixes require review.</p></section>
+  <section><small>SHIFT LOG · UTC</small><ul><li><time>06:17:50</time> round.done · 1</li><li><time>06:16:22</time> shift.start · 1</li></ul><a href="steps.jsonl">Full event log ↗</a></section></aside></div>
+  <footer><a href="report.md">All rounds and reproduction steps ↗</a> · No source files changed</footer></main></html>

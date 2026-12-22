@@ -4,6 +4,8 @@
 
 In the included example, a UTC invoice test passes in Kolkata and fails in Los Angeles. The input is just after midnight UTC. A local calendar lookup returns November 30 instead of December 1. Nightshift distinguishes a repeatable timezone difference from a failure that comes and goes under the same conditions.
 
+[Run evidence and morning report](runs/README.md) · [Agent handoff and feedback](docs/submission.md) · [SonarQube Cloud](https://sonarcloud.io/dashboard?id=amanghodawala9_nightshif&branch=main)
+
 ## Try it in under a minute
 
 Use Linux with Node.js 22.18 or later, npm, Bubblewrap (`/usr/bin/bwrap`), util-linux (`/usr/bin/prlimit`) and enabled unprivileged user namespaces. On Debian or Ubuntu install the `bubblewrap` and `util-linux` packages. Use a Linux host that permits Bubblewrap. A disabled sandbox stops the job.
@@ -29,8 +31,10 @@ Copy [.env.example](.env.example) to `.env`, restrict its permissions with `chmo
 # One live round on the included sample
 npm start -- --suite examples/unstable --id first-live
 
-# Eight hours, every 15 minutes, in a background systemd user service
-npm run overnight -- examples/unstable tonight
+# Six-hour investigation with persistent Linux user services.
+# Enable this on the host for automatic startup before login.
+loginctl enable-linger "$USER"
+npm run persistent -- examples/six-hour tonight 6
 
 # Follow the timestamped event stream
 tail -f runs/tonight/steps.jsonl
@@ -38,11 +42,13 @@ tail -f runs/tonight/steps.jsonl
 
 Replace `examples/unstable` with a folder you have permission to process. Use a **new ID** for each shift. A matching existing ID in the background launcher reuses the saved job and snapshot. An already completed or blocked ID exits without starting more work.
 
-The background launcher uses `systemd-inhibit` and retries unexpected worker failures. It also handles Fedora Toolbx. Keep the computer online, powered and signed in. Closing a lid, rebooting or logging out can interrupt the service. To stop the service and later resume from the same snapshot, run these separately.
+The persistent launcher creates boot-enabled worker and logbook services. Lingering starts your user services before login and applies to your whole user account. The worker resumes saved progress after a reboot and excludes restart gaps. Keep the computer powered and online. See [recovery checks and cleanup](docs/recovery.md). The older `npm run overnight` command uses a temporary service for one login session.
+
+To deliberately stop and later resume the same persistent job, run these separately.
 
 ```bash
-systemctl --user stop nightshift-omega-tonight
-npm start -- --resume tonight
+systemctl --user disable --now nightshift-omega-tonight nightshift-logbook-tonight
+npm run persistent -- examples/six-hour tonight 6
 ```
 
 For a foreground run with explicit timing, use `npm start -- --id watch --suite examples/unstable --hours 8 --minutes 15`. The first round begins immediately. The last starts at or after the requested duration, then finishes normally. An uninterrupted eight-hour shift at the default cadence normally has 33 rounds and 66 model turns before retries. Paid models can incur charges. Set your provider quota accordingly. A clock gap alone does not prove continuous work.
@@ -84,6 +90,10 @@ HTTP throttling and temporary server failures trigger backoff during the shift. 
 `npm run check` runs SonarJS recommended rules and Node tests with LCOV. [GitHub Actions](.github/workflows/quality.yml) runs these checks on pushes to main and pull requests, then [waits for the SonarQube Cloud gate](https://docs.sonarsource.com/sonarqube-cloud/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui). Import the GitHub project into SonarQube Cloud EU, choose CI analysis, disable automatic analysis for that project, and configure GitHub repository variables `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` and secret `SONAR_TOKEN`. Missing settings fail CI. Require this job in branch protection before merging.
 
 Locally, `SONAR_PROJECT_KEY` enables the latest default-branch gate snapshot, with an optional read token. A failed snapshot is supplied to Scout on the next round. A status of unconfigured or unavailable provides no gate evidence. Proposed fixes have not been applied or scanned.
+
+## AI tools and contributions
+
+The live agents and Tirion used DeepSeek via TokenRouter. Piper generated the demo narration. Tirion also generated the [morning report counters](scripts/handoff.mjs).
 
 Tirion CLI 0.5.0.983 generated the [Omega team](app/team.mjs), including the agent instructions, workflow, memory and replay tools, and the [cross-round summary](app/summary.mjs). See the [team prompt](docs/tirion-crew.txt) and [summary prompt](docs/tirion-prompt.txt). Codex designed and prototyped the project, wrote the harness, provider, scheduling, reports, tests and CI, and integrated Tirion's modules. Integration included correcting the nested Omega checkpoint fields and converting the summary to ES modules. The demo guide is [here](docs/demo.md). See [the hackathon requirements](https://www.wemakedevs.org/hackathons/nightshift) before submitting. They require Tirion as the primary coding tool. Keep a truthful development record and record the Tirion session. A public GitHub project, passing main-branch gate, genuine six-hour unattended log, short demo including the interruption and feedback form are separate submission evidence. A scripted demo does not qualify as the overnight log.
 
